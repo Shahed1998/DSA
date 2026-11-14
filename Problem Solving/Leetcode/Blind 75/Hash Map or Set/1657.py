@@ -14,7 +14,7 @@ class Solution:
             w2[w] = 1 if w not in w2 else w2[w] + 1
 
         # True if counter w1 and w2 have same set of keys and same set of keys after sorting else False
-        return (set(w1.keys()) == set(w2.keys()) 
+        return (w1.keys() == set(w2.keys()) 
                 and sorted(w1.values()) == sorted(w2.values()))
 
 

@@ -1,33 +1,27 @@
 class Solution:
     def equalPairs(self, grid):
 
-        rows = {}
-        combinations = 0
+        hashmap = {}
+        n = len(grid[0])
+        count = 0
 
-        for i in range(len(grid)):
+        for row in grid:
+            key = ','.join(map(str, row))
+            hashmap[key] = hashmap.get(key, 0) + 1
 
-            st = ','.join(map(str, grid[i]))
+        for c in range(n):
 
-            if st in rows:
-                rows[st] += 1
-            else:
-                rows[st] = 1
-                
-
-        for i in range(len(grid)):
-
-            tmp = []
-
-            for j in range(len(grid)):
-
-                tmp.append(grid[j][i])
-
-            c = ','.join(map(str, tmp))
+            col = []
             
-            if c in rows:
-                combinations += rows[c] 
+            for r in range(n):
 
-        return combinations
+                col.append(grid[r][c])
+
+            key = ','.join(map(str, col))
+
+            count += hashmap.get(key, 0)
+
+        return count
 
 
 
