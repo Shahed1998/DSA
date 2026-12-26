@@ -1,36 +1,25 @@
 class Solution:
     def pathSum(self, root, targetSum: int) -> int:
 
-        self.hashmap = {}
-        self.hashKey = 0
+        self.store = {0:1}
 
-        self.res = 0
-
-        def helper(root, targetSum):
+        def dfs(root, currSum, targetSum):
 
             if not root:
-                return  
+                return 0
 
-            self.hashKey += root.val
+            currSum += root.val
 
-            self.hashmap[self.hashKey] = self.hashmap.get(self.hashKey, 0) + 1 
+            res = self.store.get(currSum-targetSum, 0)
 
-            self.res += 1 if (self.hashKey-targetSum) in self.hashmap else 0
+            self.store[currSum] = self.store.get(currSum, 0) + 1
 
-            helper(root.left, targetSum)
-            helper(root.right, targetSum)
+            res += dfs(root.left, currSum, targetSum)
 
-            self.hashmap.pop(self.hashKey, None)
+            res += dfs(root.right, currSum, targetSum)
 
-            self.hashKey -= root.val
+            self.store[currSum] -= 1
 
-            return 
-            
+            return res
 
-        helper(root, targetSum)
-
-        print(self.hashmap, self.res)
-
-        # self.pathSum(root, ta)
-
-        return self.res
+        return dfs(root, 0, targetSum)
